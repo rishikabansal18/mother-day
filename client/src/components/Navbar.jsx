@@ -9,34 +9,36 @@ export default function Navbar() {
       animate={{ y: 0 }}
       transition={{ duration: 1 }}
       style={{
-        position: "fixed",
         width: "100%",
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
-        padding: "15px 20px",
+        padding: "20px 30px",
         background: "rgba(0,0,0,0.5)",
         backdropFilter: "blur(10px)",
         color: "white",
-        zIndex: 1000,
         flexWrap: "wrap",
       }}
     >
 
+      {/* LOGO */}
+
       <h1
         style={{
           color: "#ff4d88",
-          fontSize: "40px",
+          fontSize: "50px",
         }}
       >
         Mom ❤️
       </h1>
 
+      {/* MENU */}
+
       <div
         style={{
           display: "flex",
-          gap: "15px",
-          fontSize: "20px",
+          gap: "20px",
+          fontSize: "22px",
         }}
       >
         <a href="#home">Home</a>

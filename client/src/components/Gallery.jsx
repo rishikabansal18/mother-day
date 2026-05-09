@@ -32,20 +32,24 @@ export default function Gallery() {
         minHeight: "100vh",
         background: "#111827",
         color: "white",
-        padding: "120px 20px",
+        padding: "100px 20px",
       }}
     >
+
+      {/* TITLE */}
 
       <h1
         style={{
           textAlign: "center",
-          fontSize: "50px",
+          fontSize: "60px",
           color: "#ff4d88",
           marginBottom: "50px",
         }}
       >
         Memories 💕
       </h1>
+
+      {/* PHOTO CARDS */}
 
       <div
         style={{
@@ -59,26 +63,33 @@ export default function Gallery() {
         {photos.map((photo) => (
 
           <motion.div
+            key={photo.id}
             whileHover={{
               scale: 1.05,
             }}
-            key={photo.id}
             style={{
               width: "300px",
               background: "#1e293b",
               borderRadius: "20px",
               overflow: "hidden",
+              boxShadow:
+                "0 0 20px rgba(0,0,0,0.5)",
             }}
           >
 
+            {/* IMAGE */}
+
             <img
               src={photo.image}
+              alt={photo.title}
               style={{
                 width: "100%",
                 height: "350px",
                 objectFit: "cover",
               }}
             />
+
+            {/* TITLE */}
 
             <h2
               style={{

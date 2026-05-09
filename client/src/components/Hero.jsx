@@ -1,46 +1,13 @@
 import { motion } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 
 export default function Hero() {
 
   const audioRef = useRef(null);
 
-  useEffect(() => {
-
-    const music = audioRef.current;
-
-    // autoplay muted
-    music.play();
-
-    // enable sound after first touch/click
-    const enableAudio = () => {
-
-      music.muted = false;
-
-      music.play();
-
-      document.removeEventListener(
-        "click",
-        enableAudio
-      );
-
-      document.removeEventListener(
-        "touchstart",
-        enableAudio
-      );
-    };
-
-    document.addEventListener(
-      "click",
-      enableAudio
-    );
-
-    document.addEventListener(
-      "touchstart",
-      enableAudio
-    );
-
-  }, []);
+  const playMusic = () => {
+    audioRef.current.play();
+  };
 
   return (
 
@@ -58,17 +25,13 @@ export default function Hero() {
         textAlign: "center",
         position: "relative",
         overflow: "hidden",
+        padding: "20px",
       }}
     >
 
-      {/* MUSIC */}
+      {/* AUDIO */}
 
-      <audio
-        ref={audioRef}
-        autoPlay
-        loop
-        muted
-      >
+      <audio ref={audioRef} loop>
         <source
           src="/music.mp3"
           type="audio/mp3"
@@ -92,9 +55,10 @@ export default function Hero() {
         animate={{ scale: 1 }}
         transition={{ duration: 1 }}
         style={{
-          fontSize: "70px",
+          fontSize: "clamp(40px, 10vw, 80px)",
           color: "#ff4d88",
           zIndex: 1,
+          marginTop: "80px",
         }}
       >
         Happy Mother's Day 💖
@@ -108,15 +72,39 @@ export default function Hero() {
         transition={{ delay: 1 }}
         style={{
           marginTop: "20px",
-          fontSize: "22px",
-          width: "70%",
+          fontSize: "clamp(16px, 4vw, 24px)",
+          width: "90%",
+          maxWidth: "700px",
           zIndex: 1,
           lineHeight: "1.8",
         }}
       >
-        Thank you for always there for us,
-        we love you a lot 🌸
+        Thank you Mom for your endless love,
+        support and sacrifices 🌸
       </motion.p>
+
+      {/* MUSIC BUTTON */}
+
+      <motion.button
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.9 }}
+        onClick={playMusic}
+        style={{
+          marginTop: "30px",
+          padding: "14px 30px",
+          borderRadius: "50px",
+          border: "none",
+          background: "#ff4d88",
+          color: "white",
+          fontSize: "18px",
+          cursor: "pointer",
+          zIndex: 1,
+          boxShadow:
+            "0 0 20px rgba(255,77,136,0.6)",
+        }}
+      >
+        🎵 Play Music
+      </motion.button>
 
     </section>
   );

@@ -1,31 +1,47 @@
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 export default function Gallery() {
 
-  const [photos, setPhotos] = useState([]);
+  const photos = [
 
-  useEffect(() => {
-    fetch("http://localhost:5000/photos")
-      .then((res) => res.json())
-      .then((data) => setPhotos(data));
-  }, []);
+    {
+      id: 1,
+      image: "/images/mom1.jpeg",
+      title: "Best Mom ❤️",
+    },
+
+    {
+      id: 2,
+      image: "/images/mom2.jpeg",
+      title: "My Inspiration 🌸",
+    },
+
+    {
+      id: 3,
+      image: "/images/fam.jpeg",
+      title: "Family Memories 💕",
+    },
+
+  ];
 
   return (
+
     <section
       id="gallery"
       style={{
         minHeight: "100vh",
         background: "#111827",
         color: "white",
-        padding: "100px 50px",
+        padding: "120px 20px",
       }}
     >
+
       <h1
         style={{
           textAlign: "center",
           fontSize: "50px",
           color: "#ff4d88",
+          marginBottom: "50px",
         }}
       >
         Memories 💕
@@ -37,7 +53,6 @@ export default function Gallery() {
           gap: "30px",
           flexWrap: "wrap",
           justifyContent: "center",
-          marginTop: "50px",
         }}
       >
 
@@ -46,7 +61,6 @@ export default function Gallery() {
           <motion.div
             whileHover={{
               scale: 1.05,
-              rotateY: 10,
             }}
             key={photo.id}
             style={{
@@ -80,6 +94,7 @@ export default function Gallery() {
         ))}
 
       </div>
+
     </section>
   );
 }
